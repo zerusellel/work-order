@@ -112,7 +112,7 @@ h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:-.01em}
 <div class="pg">
 <div class="p"><div class="ln"><b>Request/User</b></div></div>
 <div class="p"><div class="ln">Request Name: <span class="u f" data-f="name" tabindex="0" role="button" aria-label="Request Name">____________<span class="v"></span></span>Signature<span class="u f" data-f="sig" tabindex="0" role="button" aria-label="Signature">________<span class="v sg"><img id="sigimg" alt="Signature" hidden></span></span>Date<span class="u f" data-f="date" tabindex="0" role="button" aria-label="Date">_________<span class="v"></span></span>Time<span class="u f" data-f="time" tabindex="0" role="button" aria-label="Time">__________<span class="v"></span></span></div></div>
-<div class="p"><div class="ln">Clinical Service<span class="u f" data-f="svc" tabindex="0" role="button" aria-label="Clinical Service">____________<span class="v"></span></span>Location/Floor<span class="u f" data-f="loc" tabindex="0" role="button" aria-label="Location/Floor">________________<span class="v"></span></span>Room No<span class="u f" data-f="room" tabindex="0" role="button" aria-label="Room No">__________<span class="v"></span></span></div></div>
+<div class="p"><div class="ln">Department<span class="u f" data-f="svc" tabindex="0" role="button" aria-label="Department">____________<span class="v"></span></span>    Floor<span class="u f" data-f="loc" tabindex="0" role="button" aria-label="Floor">________________<span class="v"></span></span>Room No<span class="u f" data-f="room" tabindex="0" role="button" aria-label="Room No">__________<span class="v"></span></span></div></div>
 <div class="p"><div class="ln">Equipment Name<span class="u f" data-f="equip" tabindex="0" role="button" aria-label="Equipment Name">__________________<span class="v"></span></span>Model<span class="u f" data-f="model" tabindex="0" role="button" aria-label="Model">___________<span class="v"></span></span>Serial No<span class="u f" data-f="serial" tabindex="0" role="button" aria-label="Serial No">______________<span class="v"></span></span></div></div>
 <div class="p"><div class="ln">Work order description requested: <span class="u f" data-f="desc" tabindex="0" role="button" aria-label="Work order description requested">_________________________________________<span class="v"></span></span></div></div>
 <div class="p"><div class="ln li" data-n="A."><b>Use only for BME unit</b>…………………………………(work order opening)</div></div>
@@ -126,6 +126,7 @@ h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:-.01em}
 <div class="p"><div class="ln li" data-n="C."><b>Work accomplishment</b>……………………………………(work order closed)</div></div>
 <div class="p"><div class="ln">Approved by request Name:<span class="u">____________</span>Signature<span class="u">______</span>Date<span class="u">________</span>Time<span class="u">______</span></div></div>
 <div class="p"><div class="ln">Approved by BME Name:<span class="u">____________</span>Signature<span class="u">______</span>Date<span class="u">__________</span>Time<span class="u">______</span></div></div>
+<div class="p"><div class="ln" style="text-align:right">Approval outsource <span class="u">______________</span></div></div>
 
 <div class="ft">Please make sure that this is the correct issue before use</div>
 </div></div></div>
@@ -141,7 +142,7 @@ const $=id=>document.getElementById(id);
 const FB=window.FB||{};
 const API='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/work_orders?key='+encodeURIComponent(FB.apiKey);
 const QKEY='icu_outbox';
-const F={name:['Request Name','text'],date:['Date','date'],time:['Time','time'],svc:['Clinical Service','text'],loc:['Location/Floor','text'],room:['Room No','text'],equip:['Equipment Name','text'],model:['Model','text'],serial:['Serial No','text'],desc:['Work order description requested','area']};
+const F={name:['Request Name','text'],date:['Date','date'],time:['Time','time'],svc:['Department','text'],loc:['Floor','text'],room:['Room No','text'],equip:['Equipment Name','text'],model:['Model','text'],serial:['Serial No','text'],desc:['Work order description requested','area']};
 let V={},sig='',opened=false,tt;
 
 /* ---------- helpers ---------- */
@@ -232,7 +233,7 @@ $('form').addEventListener('click',e=>{const u=e.target.closest('.u.f');if(u){co
 $('form').addEventListener('keydown',e=>{const u=e.target.closest&&e.target.closest('.u.f');if(u&&(e.key==='Enter'||e.key===' ')){e.preventDefault();u.click()}});
 
 /* ---------- validate + send ---------- */
-const REQ=[['name','Request Name is required!'],['sig','Please provide a signature!'],['date','Date is required!'],['time','Time is required!'],['svc','Clinical Service is required!'],['loc','Location is required!'],['desc','Description is required!']];
+const REQ=[['name','Request Name is required!'],['sig','Please provide a signature!'],['date','Date is required!'],['time','Time is required!'],['svc','Department is required!'],['loc','Floor is required!'],['desc','Description is required!']];
 async function check(){
   document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
   for(const r of REQ){
