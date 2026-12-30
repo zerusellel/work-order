@@ -81,6 +81,36 @@ h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:-.01em}
 .b-clr{background:#d94a1e}.b-no{background:#6f8087}.b-ok{background:var(--deep)}
 #pad{display:block;width:100%;height:auto;border:2px solid #000;background:#fff;touch-action:none;cursor:crosshair}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:30;max-width:92%;padding:12px 16px;transform:translateX(-50%);border-radius:10px;background:#163a45;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* ---- photo/video attachments (attachments.js) ---- */
+.att-btn{display:inline-block;vertical-align:middle;margin-left:.35em;padding:.05em .3em;border:.09em solid var(--teal);border-radius:.35em;background:rgba(15,124,148,.14);font-size:1.45em;line-height:1.25;cursor:pointer}
+.att-btn:active{background:rgba(15,124,148,.3)}
+#attWrap{margin:-.2em 0 .9em 3em;max-width:36em;white-space:normal}
+.att-strip{display:flex;flex-wrap:wrap;gap:.7em}
+.att-item{position:relative;width:7.2em;text-align:center}
+.att-thumb{display:block;width:7.2em;height:7.2em;padding:0;border:.12em solid #9db8c0;border-radius:.7em;background:#eef4f6;overflow:hidden;cursor:pointer;position:relative}
+.att-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.att-ph{font-size:2.6em;line-height:2.4}
+.att-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2.2em;text-shadow:0 0 .25em rgba(0,0,0,.8);pointer-events:none}
+.att-rm{position:absolute;top:-.55em;right:-.55em;width:2em;height:2em;border:0;border-radius:50%;background:#b3261e;color:#fff;font-size:1.15em;line-height:1;cursor:pointer;box-shadow:0 .1em .3em rgba(0,0,0,.35)}
+.att-label{margin-top:.25em;font:700 1.15em/1.2 system-ui,sans-serif;color:#163a45}
+#attCount{margin-top:.35em;font:600 1.1em/1.3 system-ui,sans-serif;color:var(--deep)}
+.att-warn{margin:.45em 0 0;font:700 1.12em/1.35 system-ui,sans-serif;color:#8a1c12}
+.att-limits{margin:.3em 0 0;font:400 1.05em/1.35 system-ui,sans-serif;color:#2b4752}
+.att-menu-ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.att-menu{width:100%;max-width:480px;background:#fff;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));color:var(--ink)}
+.att-menu-title{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.att-menu .att-warn{font-size:.98rem;margin:0 0 14px}
+.att-menu .att-limits{font-size:.9rem;margin:14px 0 0}
+.att-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.att-opt{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:14px 4px;border:1.5px solid #c8d8de;border-radius:12px;background:#f4f9fa;font-weight:600;cursor:pointer}
+.att-opt:active{background:#dceef2}
+.att-opt-ic{font-size:1.9rem;line-height:1}
+.att-cancel{display:block;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:10px;background:#6f8087;color:#fff;font-weight:700;cursor:pointer}
+.att-prev{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:flex;flex-direction:column}
+.att-prev-head{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:1.1rem}
+.att-prev-x{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#33474f;color:#fff;font-weight:700;cursor:pointer}
+.att-prev-img,.att-prev-vid{flex:1;min-height:0;width:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -114,7 +144,8 @@ h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:-.01em}
 <div class="p"><div class="ln">Request Name: <span class="u f" data-f="name" tabindex="0" role="button" aria-label="Request Name">____________<span class="v"></span></span>Signature<span class="u f" data-f="sig" tabindex="0" role="button" aria-label="Signature">________<span class="v sg"><img id="sigimg" alt="Signature" hidden></span></span>Date<span class="u f" data-f="date" tabindex="0" role="button" aria-label="Date">_________<span class="v"></span></span>Time<span class="u f" data-f="time" tabindex="0" role="button" aria-label="Time">__________<span class="v"></span></span></div></div>
 <div class="p"><div class="ln">Department<span class="u f" data-f="svc" tabindex="0" role="button" aria-label="Department">____________<span class="v"></span></span>    Floor<span class="u f" data-f="loc" tabindex="0" role="button" aria-label="Floor">________________<span class="v"></span></span>Room No<span class="u f" data-f="room" tabindex="0" role="button" aria-label="Room No">__________<span class="v"></span></span></div></div>
 <div class="p"><div class="ln">Equipment Name<span class="u f" data-f="equip" tabindex="0" role="button" aria-label="Equipment Name">__________________<span class="v"></span></span>Model<span class="u f" data-f="model" tabindex="0" role="button" aria-label="Model">___________<span class="v"></span></span>Serial No<span class="u f" data-f="serial" tabindex="0" role="button" aria-label="Serial No">______________<span class="v"></span></span></div></div>
-<div class="p"><div class="ln">Work order description requested: <span class="u f" data-f="desc" tabindex="0" role="button" aria-label="Work order description requested">_________________________________________<span class="v"></span></span></div></div>
+<div class="p"><div class="ln">Work order description requested: <span class="u f" data-f="desc" tabindex="0" role="button" aria-label="Work order description requested">____________________________________<span class="v"></span></span><button type="button" class="att-btn" id="attachBtn" aria-label="Attach photo or video">📎</button></div></div>
+<div id="attWrap"><div class="att-strip" id="attStrip"></div><div id="attCount"></div><p class="att-warn">⚠️ No patient in frame / በሽተኛ እንዳይታይ — equipment only.</p><p class="att-limits">📎 Attach error-display / machine / nameplate photo or fault video. Max 5 photos, max 2 videos (each ≤20 s, ≤10 MB; 720p, 2–3 MB is best). ቢበዛ 5 ፎቶ፣ 2 ቪዲዮ።</p></div>
 <div class="p"><div class="ln li" data-n="A."><b>Use only for BME unit</b>…………………………………(work order opening)</div></div>
 <div class="p"><div class="ln">Assigned BME<span class="u">___________________</span>Date<span class="u">____________</span>Time<span class="u">_________</span></div></div>
 <div class="p"><div class="ln li nb" data-n="B."><b>Activities done by assigned BME</b></div></div>
@@ -137,11 +168,13 @@ h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:-.01em}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="config.js"></script>
+<script src="attachments.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const FB=window.FB||{};
 const API='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/work_orders?key='+encodeURIComponent(FB.apiKey);
 const QKEY='icu_outbox';
+const WM=window.WOMedia;
 const F={name:['Request Name','text'],date:['Date','date'],time:['Time','time'],svc:['Department','text'],loc:['Floor','text'],room:['Room No','text'],equip:['Equipment Name','text'],model:['Model','text'],serial:['Serial No','text'],desc:['Work order description requested','area']};
 let V={},sig='',opened=false,tt;
 
@@ -184,16 +217,59 @@ const QK=()=>{try{return JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(e){r
 const setQ=q=>{try{localStorage.setItem(QKEY,JSON.stringify(q));return true}catch(e){return false}};
 function pend(){const n=QK().length,p=$('pend');p.hidden=!n;if(n)p.textContent=n+(n>1?' work orders are':' work order is')+' saved on this phone and will be sent when you are online.'}
 
-/* ---------- send to Firestore (same fields as the Android app) ---------- */
-function toFields(o){const f={};for(const k in o)f[k]=typeof o[k]==='number'?{integerValue:String(o[k])}:{stringValue:String(o[k])};return{fields:f}}
-async function post(o){
+/* ---------- send to Firestore (same fields as the Android app, plus
+   attachments[] metadata + media_failed; media itself is uploaded to
+   Cloudinary BEFORE this document is created — Android only reacts to
+   ADDED documents) ---------- */
+async function post(o,metas,mediaFailed){
   let r;
-  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(toFields(o))})}
+  const headers=Object.assign({'Content-Type':'application/json'},await WM.authHeaders());
+  /* The Firestore document ID is the SAME client-generated orderId used as
+     the Cloudinary folder work_orders/{orderId}, so every attachment's
+     public_id/download_url belongs to this document ID. */
+  const url=o.client_order_id?API+'&documentId='+encodeURIComponent(o.client_order_id):API;
+  try{r=await fetch(url,{method:'POST',headers,body:JSON.stringify(WM.docFields(o,metas||[],!!mediaFailed))})}
   catch(e){const n=new Error('No internet connection');n.net=true;throw n}
-  if(!r.ok){let m='Error '+r.status;try{m=(await r.json()).error.message||m}catch(e){}const n=new Error(m);n.net=r.status>=500;throw n}
+  if(r.status===409)return; /* already created by an earlier attempt whose response was lost */
+  if(!r.ok){let m='Error '+r.status;try{m=(await r.json()).error.message||m}catch(e){}const n=new Error(m);n.net=r.status>=500||r.status===429;n.auth=r.status===401||r.status===403;throw n}
 }
-async function flush(){const q=QK();while(q.length){try{await post(q[0])}catch(e){break}q.shift();setQ(q)}pend()}
+/* Outbox entries: old plain order objects (pre-attachment) still work;
+   new entries are {v:2,id,order,metas,pending,media_failed} with media
+   blobs in IndexedDB (see attachments.js). Retry uploads media first,
+   then creates the document. */
+let flushing=false;
+async function flush(){
+  if(flushing)return;flushing=true;
+  try{
+    let q=QK();
+    while(q.length){
+      const e=q[0];
+      try{
+        if(e&&e.v===2){
+          const r=await WM.retryEntry(e);
+          e.metas=r.metas;e.media_failed=r.mediaFailed;setQ(q); /* pending kept until doc post succeeds, so blobs can be cleaned up */
+          await post(e.order,r.metas,r.mediaFailed);
+          await WM.deleteQueued(e);
+        }else await post(e,[],false);
+      }catch(err){break}
+      q.shift();setQ(q);q=QK();
+    }
+  }finally{flushing=false;pend()}
+}
 addEventListener('online',flush);
+/* Queue an order (+pending media blobs) for later sending.
+   Returns {queued, mediaSaved}; mediaSaved=false means IndexedDB was
+   unavailable, so the order is queued text-only with media_failed=true
+   and the nurse must be told — media is never silently dropped. */
+async function queueOrder(entry){
+  let mediaSaved=true;
+  if(entry.pending&&entry.pending.length){
+    mediaSaved=await WM.storeQueued(entry.id);
+    if(!mediaSaved){entry.pending=[];entry.media_failed=true}
+  }
+  const q=QK();q.push(entry);
+  return{queued:setQ(q),mediaSaved};
+}
 
 /* ---------- typing into a blank (big, easy-to-read box) ---------- */
 function edit(f){
@@ -242,22 +318,44 @@ async function check(){
   }
   return true;
 }
-function resetForm(){V={};setNow();sig='';$('sigimg').hidden=true;paintAll()}
+function resetForm(){V={};setNow();sig='';$('sigimg').hidden=true;WM.clear();paintAll()}
 function done(m){toast(m);resetForm();goHome();pend()}
 $('send').onclick=async()=>{
   if(!await check())return;
-  if(!await box('Confirm Send','Send this work order to Biomedical?','Send','Cancel'))return;
-  const b=$('send');b.disabled=true;b.textContent='Sending...';
-  const o={department:'ICU',request_name:V.name||'',signature:sig,date:fmtDate(V.date),time:V.time,clinical_service:V.svc,location:V.loc,room_no:V.room||'',equipment_name:V.equip||'',model:V.model||'',serial_no:V.serial||'',description:V.desc,status:'OPEN',timestamp:Date.now()};
-  try{await post(o);done('\u2705 Work order sent to Biomedical!')}
-  catch(e){
-    if(e.net){
-      const q=QK();q.push(o);
-      if(setQ(q))done('No internet. Saved on this phone, it will be sent when you are online.');
+  const nAtt=WM.count();
+  if(!await box('Confirm Send','Send this work order to Biomedical?'+(nAtt?' ('+nAtt+' photo/video attached)':''),'Send','Cancel'))return;
+  const b=$('send');b.disabled=true;b.textContent='Sending...';WM.setBusy(true);
+  const clientOrderId=WM.newClientOrderId();
+  const o={department:'ICU',request_name:V.name||'',signature:sig,date:fmtDate(V.date),time:V.time,clinical_service:V.svc,location:V.loc,room_no:V.room||'',equipment_name:V.equip||'',model:V.model||'',serial_no:V.serial||'',description:V.desc,status:'OPEN',timestamp:Date.now(),client_order_id:clientOrderId,order_id:clientOrderId};
+  let metas=[],mediaFailed=false,mediaFailMsg='';
+  try{
+    if(nAtt){
+      /* Upload media BEFORE creating the Firestore document. */
+      const up=await WM.uploadAll(clientOrderId,(label,i,n)=>{b.textContent='Uploading '+label+' ('+i+'/'+n+')...'});
+      metas=up.metas;
+      if(up.netFailed){
+        /* Connectivity failure: queue order + media blobs, retry both later. */
+        const r=await queueOrder({v:2,id:clientOrderId,order:o,metas:[],pending:WM.descriptors(),media_failed:false});
+        if(r.queued&&r.mediaSaved)done('No internet. Order + photo/video saved on this phone, will be sent when you are online.');
+        else if(r.queued){done('No internet. Order saved on this phone.');await box('Photo/video not saved','The order is saved and will be sent, but this phone could not save the photo/video. Please tell Biomedical. / ትዕዛዙ ተቀምጧል፣ ነገር ግን ፎቶ/ቪዲዮው አልተቀመጠም። እባክዎ ለባዮሜዲካል ይንገሩ።','OK')}
+        else await box('Not sent','No internet, and this phone could not save the order. Please try again when online.','OK');
+        return;
+      }
+      if(up.failures.length){mediaFailed=true;mediaFailMsg=(up.failures[0].error&&up.failures[0].error.message)||''} /* permanent failure (incl. Cloudinary placeholders in config.js): still send the text order */
+    }
+    b.textContent='Sending...';
+    await post(o,metas,mediaFailed);
+    done('✅ Work order sent to Biomedical!');
+    if(mediaFailed)await box('Photo/video not sent','The work order was sent, but the photo/video could not be uploaded. Please tell Biomedical. / ትዕዛዙ ተልኳል፣ ነገር ግን ፎቶ/ቪዲዮው አልተላከም። እባክዎ ለባዮሜዲካል ይንገሩ።'+(mediaFailMsg?'\n\n'+mediaFailMsg:''),'OK');
+  }catch(e){
+    if(e.net||e.auth){
+      const r=await queueOrder({v:2,id:clientOrderId,order:o,metas,pending:[],media_failed:mediaFailed});
+      if(r.queued)done('No internet. Saved on this phone, it will be sent when you are online.');
       else await box('Not sent','No internet, and this phone could not save the order. Please try again when online.','OK');
     }else await box('Not sent','Failed: '+e.message,'OK');
+  }finally{
+    WM.setBusy(false);b.disabled=false;b.textContent='Send Work Order to Biomedical';
   }
-  b.disabled=false;b.textContent='Send Work Order to Biomedical';
 };
 
 /* ---------- install button + service worker ---------- */
@@ -267,6 +365,7 @@ $('inst').onclick=async()=>{ip.prompt();await ip.userChoice;$('inst').hidden=tru
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
+WM.init({toast,box});
 setNow();route();pend();flush();
 </script>
 </body>
