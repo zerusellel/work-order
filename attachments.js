@@ -802,10 +802,19 @@
     if (capture) i.setAttribute('capture', capture);
     if (multiple) i.multiple = true;
     i.onchange = function () {
-      var files = i.files;
+      /* Copy the FileList BEFORE clearing the input: i.files is live and
+         setting i.value='' empties it, which silently dropped selections
+         from the Files app (found in Yidnekachew's test video). */
+      var files = Array.prototype.slice.call(i.files || []);
       i.value = '';
       closeMenu();
-      if (files && files.length) addFiles(files);
+      if (files.length) {
+        ui.toast('Attaching ' + files.length + ' file(s)… / እየተያያዘ ነው…');
+        addFiles(files).then(function () {
+          if (items.length) ui.toast('✅ ' + items.length + ' attached: ' +
+            items.map(function (it) { return it.label; }).join(', '));
+        });
+      }
     };
     document.body.appendChild(i);
     return i;
